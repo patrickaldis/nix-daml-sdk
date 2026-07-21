@@ -27,7 +27,7 @@ let
   sdk =
     if builtins.hasAttr "sdk" sdkSpec
     then import ./sdk.nix {
-      inherit (pkgs) lib stdenv nodePackages nodejs makeWrapper coreutils bash;
+      inherit (pkgs) lib stdenv nodejs makeWrapper coreutils bash;
       jdk = pkgs.${jdkVersion};
       sdkSpec = sdkSpec.sdk // { number = sdkVersion; };
     }
@@ -56,7 +56,7 @@ in rec {
   jdk = pkgs.${jdkVersion};
   extra = [
       pkgs.gitFull
-      pkgs.nodePackages.typescript-language-server
+      pkgs.typescript-language-server
     ] ++ (extraPackages pkgs);
   inherit pkgs sdkVersion scribeVersion;
   shell = pkgs.mkShell {

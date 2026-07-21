@@ -1,4 +1,4 @@
-{ lib, stdenv, jdk, nodePackages, nodejs, bash
+{ lib, stdenv, jdk, nodejs, bash
 , sdkSpec, makeWrapper, coreutils
 }:
 let
@@ -28,7 +28,7 @@ in
         --set PATH ${lib.makeBinPath [ jdk bash coreutils ]}
     '';
     nativeBuildInputs = [ makeWrapper ];
-    propagatedBuildInputs = [ jdk nodePackages.npm nodejs ];
+    propagatedBuildInputs = [ jdk nodejs ];
     meta = with lib; {
       description = "SDK for Daml smart contract language";
       homepage = "https://github.com/digital-asset/daml";
